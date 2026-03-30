@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>FirstMoveBaTo?</title>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-6">
+
+    <div id="main-card" class="max-w-md w-full bg-white p-10 rounded-3xl shadow-xl border border-slate-100 fade-in text-center">
+
+        <div id="intro-text" class="bg-fuchsia-400 rounded-lg shadow-xl w-full h-full p-15">
+            <h1 class="text-2xl text-indigo-800 font-semibold mb-4 font-serif">Good evening, Nyx!</h1>
+            <p class="text-indigo-700 mb-8 leading-relaxed font-serif">Hindi ko alam kung paano sisimulan kaya ginawa ko to, sana ma appreciate mo.</p>
+            <button onclick="revealMessage()" class="bg-green-400 text-white px-8 py-3 rounded-full font-medium transition-all">Pindutin rito</button>
+        </div>
+        <div id="actual-message" class="hidden fade-in bg-cyan-500 rounded-lg shadow-xl w-full h-full p-15">
+            <h2 class="text-2xl text-indigo-800 font-semibold mb-4 font-serif">Hi pwede ka ba maging kaibigan or ka-ibigan?</h2>
+            <p class="text-indigo-500 mb-8 leading-relaxed text-sm">Alam mo napansin ko lang kasi na siguro magka vibes tayo kaya gusto sana kitang makausap
+                HAHAHAHAHA wag mo na lang pansinin yung sa group chat kasi nakakatawa naman sila diba?
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                <button onclick="accepted()" class="w-full sm:w-auto bg-green-600 text-white px-10 py-3 rounded-full font-bold font-serif hover:shadow-lg transition-all"> Pwede
+                </button>
+                <button onmouseover="moveButton(this)" id="no-btn" class="w-full sm:w-auto bg-red-500 text-white font-bold font-serif px-10 py-3 rounded-full text-sm"> Hindi
+                </button>
+            </div>
+        </div>
+        <div id="success-screen" class="hidden fade-in font-serif bg-emerald-400 rounded-lg shadow-xl w-full h-full p-15">
+            <h2 class="text-2xl font-bold text-blue-600 mb-2 font-seif">Maraming salamat!</h2>
+            <p class="text-slate-700">Message na lang kita kasi gentleman naman ako HAHAHAHAH</p>
+        </div>
+    </div>
+    <script>
+        function revealMessage() {
+            document.getElementById('intro-text').classList.add('hidden');
+            document.getElementById('actual-message').classList.remove('hidden');
+        }
+        function accepted() {
+            document.getElementById('actual-message').classList.add('hidden');
+            document.getElementById('success-screen').classList.remove('hidden');
+        }
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth) - (window.innerWidth / 2);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight) - (window.innerHeight / 2);
+            btn.style.transform = `translate(${x/4}px, ${y/4}px)`;
+            btn.style.transition = "all 0.2s ease";
+        }
+
+
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScJd7ZTKKC4VzbYw0CGXMiBtNlO9Us4L9PvVZLiubnTn3fPjg/formResponse";
+    const ENTRY_ID = "entry.1252399667";
+
+        function accepted() {
+         const formData = new FormData();
+
+         formData.append(ENTRY_ID, "Pumayag siya! G na g!");
+
+           fetch(FORM_URL, {
+             method: "POST",
+             mode: "no-cors",
+             body: formData
+    }).then(() => {
+        document.getElementById('actual-message').classList.add('hidden');
+        document.getElementById('success-screen').classList.remove('hidden');
+    }).catch(err => {
+
+        document.getElementById('actual-message').classList.add('hidden');
+        document.getElementById('success-screen').classList.remove('hidden');
+    });
+}
+    </script>
+</body> 
+</html>
